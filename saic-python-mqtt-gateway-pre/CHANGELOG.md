@@ -1,8 +1,21 @@
 # SAIC MQTT Gateway (Python)
 
-## 0.14.0 (rc5)
+## 0.14.0 (rc6)
 
 ### Added
+
+* Add `SAIC_STATUS_TIME_DRIFT_ACTION` (`reject` or `drop-gps`). When the vehicle
+  status time differs by more than 15 minutes from the current time, `reject`
+  (default, as before) drops the whole response, and `drop-gps` keeps the vehicle
+  data and discards its GPS position, also for ABRP and OsmAnd. `drop-gps` also
+  accepts stale data, so use it only if GPS jamming corrupts the timestamps
+  (#545).
+
+* Add `DEBUG_CHARGE_STATUS_FOR_NON_EV` to also request the charge management
+  data for vehicles that are not treated as EVs, such as the MG ZS Hybrid+
+  (`ZS32`) and MG3 Hybrid+ (`ZP22`), and log what the cloud answers. The result
+  is not published or used. It helps find out whether these cars can provide
+  fuel use (`powerUsageOfDay`) after all (#528, #549).
 
 * Optionally read the vehicle status SAIC has cached (`GET /vehicle/status/cache`),
   which does not wake the car. It runs on its own timer while the car is
@@ -51,7 +64,8 @@
 
 ### Changed
 
-* Require `saic-ismart-client-ng` 0.16.0 (#506, #515, #523, #533).
+* Require `saic-ismart-client-ng` 0.16.2, which allows httpx 0.29 and
+  pycryptodome 4 (#506, #515, #523, #533, #548).
 
 * Publish the door, boot, tyre pressure and interior temperature entities, and
   detect the sunroof, from the vehicle model configuration (`DOOR`, `BOOT`,
@@ -71,6 +85,9 @@
 
 * Run the full CI on the monthly lock file update PR, and run the updated
   dependencies with a read-only token (#503, #521).
+
+* Replace the `inflection` dependency with plain string handling and refresh
+  the lock file (#548).
 
 * Update certifi, coverage, ruff and tzlocal (#507).
 

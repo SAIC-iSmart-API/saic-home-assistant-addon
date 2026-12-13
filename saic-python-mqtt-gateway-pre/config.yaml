@@ -8,7 +8,7 @@ image: "saicismartapi/saic-python-mqtt-gateway"
 url: "https://github.com/SAIC-iSmart-API/saic-home-assistant-addon"
 slug: "saic_python_mqtt_gateway-pre"
 stage: "experimental"
-version: "0.14.0-rc5"
+version: "0.14.0-rc6"
 legacy: true
 map: 
   - config:rw
@@ -30,6 +30,7 @@ options:
   SAIC_TENANT_ID: "459771"
   SAIC_PHONE_COUNTRY_CODE: ""
   SAIC_USER_TIMEZONE: ""
+  SAIC_STATUS_TIME_DRIFT_ACTION: "reject"
   PUBLISH_RAW_API_DATA_ENABLED: "False"
   ABRP_API_KEY: ""
   ABRP_USER_TOKEN: ""
@@ -48,6 +49,7 @@ options:
   CHARGE_MIN_PERCENTAGE: "1.0"
   MESSAGES_REQUEST_INTERVAL: "60"
   CACHED_STATUS_INTERVAL: "0"
+  DEBUG_CHARGE_STATUS_FOR_NON_EV: "False"
   OSMAND_SERVER_URI: ""
   OSMAND_DEVICE_ID: ""
   OSMAND_USE_KNOTS: "True"
@@ -71,6 +73,7 @@ schema:
   SAIC_TENANT_ID: str?
   SAIC_PHONE_COUNTRY_CODE: str?
   SAIC_USER_TIMEZONE: str?
+  SAIC_STATUS_TIME_DRIFT_ACTION: list(reject|drop-gps)?
   PUBLISH_RAW_API_DATA_ENABLED: str?
   ABRP_API_KEY: str?
   ABRP_USER_TOKEN: str?
@@ -89,6 +92,7 @@ schema:
   CHARGE_MIN_PERCENTAGE: str
   MESSAGES_REQUEST_INTERVAL: str?
   CACHED_STATUS_INTERVAL: str?
+  DEBUG_CHARGE_STATUS_FOR_NON_EV: str?
   OSMAND_SERVER_URI: str?
   OSMAND_DEVICE_ID: str?
   OSMAND_USE_KNOTS: str?
