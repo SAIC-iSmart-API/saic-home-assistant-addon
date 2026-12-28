@@ -10,8 +10,14 @@ slug: "saic_python_mqtt_gateway-pre"
 stage: "experimental"
 version: "0.14.0-rc6"
 legacy: true
-map: 
-  - config:rw
+map:
+  # Same mount as the deprecated "config:rw", which cannot be combined with addon_config
+  - type: homeassistant_config
+    read_only: false
+    path: /config
+  - type: addon_config
+    read_only: true
+    path: /addon_config
 options:
   MQTT_URI: "tcp://localhost:1883"
   MQTT_SERVER_CERT: ""
