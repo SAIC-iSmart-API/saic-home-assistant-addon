@@ -12,6 +12,43 @@ the [SAIC-iSmart-API Documentation](https://github.com/SAIC-iSmart-API/documenta
 * You have an iSMART account (can be created in the iSMART app)
 * Your car needs to be registered to your account
 
+## Quick start
+
+You do not need any MQTT knowledge. The gateway sends the car data to an MQTT broker, and Home Assistant creates the
+entities from it.
+
+1. Install the **Mosquitto broker** add-on (called "app" in newer Home Assistant versions) and start it.
+2. In **Settings > Devices & services**, add the **MQTT** integration. Home Assistant normally discovers it once the
+   broker is running.
+3. In **Settings > People > Users**, create a user for the gateway, for example `mqtt-saic`. Do not use the names
+   `homeassistant` or `addons`, which are reserved. If you do not see the Users tab, enable advanced mode in your Home
+   Assistant profile.
+4. Install this add-on and fill in these options:
+   - `MQTT_URI`: keep `tcp://localhost:1883` if you use the Mosquitto add-on.
+   - `MQTT_USER` and `MQTT_PASSWORD`: the user you created in step 3.
+   - `SAIC_USER` and `SAIC_PASSWORD`: your iSMART login. If you log in with a phone number, also set
+     `SAIC_PHONE_COUNTRY_CODE`.
+   - If your account is not on the European servers, select the matching `SAIC_PRESET` and clear `SAIC_REST_URI`,
+     `SAIC_REGION` and `SAIC_TENANT_ID`. See [SAIC API](#saic-api).
+5. Start the add-on and check its log for errors.
+6. Open **Settings > Devices & services > MQTT**. Your car appears there as a device. You do not need to create any
+   sensors yourself.
+
+If the add-on stops shortly after starting or no device appears, look for a login or MQTT connection error in the log.
+
+## Using the iSMART app at the same time
+
+An iSMART account can only be logged in at one place. If the app and the gateway share an account, the gateway logs
+you out of the app. When you log in to the app again, the gateway pauses for 15 minutes (`SAIC_RELOGIN_DELAY`) and
+then logs back in.
+
+To use both, give each its own account:
+
+1. Create a second iSMART account with another email address or phone number.
+2. In the app, log in with the account that owns the car and share the car with the second account. The menu differs
+   between app versions.
+3. Use the owner account in the gateway and log in to the app with the second account.
+
 ## Configuration
 
 Configuration parameters can be provided as command line parameters or environment variables (this is what you typically
