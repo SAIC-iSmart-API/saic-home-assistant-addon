@@ -1,6 +1,6 @@
 # SAIC MQTT Gateway (Python)
 
-## 0.14.0 (rc6)
+## 0.14.0 (rc7)
 
 ### Added
 
@@ -64,8 +64,8 @@
 
 ### Changed
 
-* Require `saic-ismart-client-ng` 0.16.2, which allows httpx 0.29 and
-  pycryptodome 4 (#506, #515, #523, #533, #548).
+* Require `saic-ismart-client-ng` 0.17.0, which allows httpx 0.29 and
+  pycryptodome 4 (#506, #515, #523, #533, #547, #548).
 
 * Publish the door, boot, tyre pressure and interior temperature entities, and
   detect the sunroof, from the vehicle model configuration (`DOOR`, `BOOT`,
@@ -96,6 +96,20 @@
 
 ### Fixed
 
+* Read message times in the SAIC server's timezone instead of UTC. The last
+  message time and the check for new messages were off by one or two hours. Set
+  the server timezone with `SAIC_MESSAGE_TIMEZONE` (default `Europe/Rome`) if
+  you do not use the EU servers. Messages without a time are still read, but no
+  longer count as the newest message (#522).
+
+* Report 77 kWh as the battery capacity of the MG S6 EV (`MIS3E`) when the car
+  has an NMC pack. Before, the capacity was unknown. Set
+  `BATTERY_CAPACITY_MAPPING` to override it (#546, #550).
+
+* Send one heated seat per request. Some cars, including a 2026 MG4, silently
+  ignored the request that carried both front seats. The front-left and
+  front-right commands also no longer overwrite the other seat's level (#543).
+
 * Add-on: mount the add-on configuration folder as `/addon_config`, so that the
   gateway, which does not run as root, can read `charging-stations.json`. Set
   `CHARGING_STATIONS_JSON` to `/addon_config/charging-stations.json` to use it.
@@ -106,7 +120,8 @@
   If the vehicle status answers but the charge management call fails for three
   polls in a row, the gateway now assumes charging has ended. Before, it kept
   the last charging interval and woke the car all day, draining the 12V battery
-  (#510).
+  (#510). `drivetrain/charging` is now also set to `false` at that moment, so
+  the Charging switch no longer keeps showing a charge (#519, #556).
 
 * Treat the MG ZS Hybrid+ (`ZS32`) as a non-EV. The gateway no longer polls
   charge data for it, which stops the `Error updating charge status` message
