@@ -116,6 +116,17 @@ an openWB charging station would be the following.
 
 Check-out the [sample file](charging-stations.json.sample)
 
+To use the file with this add-on:
+
+1. Start the add-on once, so that Home Assistant creates its configuration folder. The folder is inside `addon_configs`
+   and its name ends with `saic_python_mqtt_gateway-pre`. You can reach it with, for example, the Samba or SSH add-on.
+2. Copy your `charging-stations.json` into that folder.
+3. Set `CHARGING_STATIONS_JSON` to `/addon_config/charging-stations.json` and restart the add-on.
+
+Files in the Home Assistant configuration folder are still available under `/config`. The gateway does not run as root,
+so it may fail there with `Permission denied`. If that happens, move the file to the add-on folder as described above.
+The file itself must be readable by all users (for example mode `644`).
+
 The key-value pairs in the JSON express the following:
 
 | JSON key              | Description                                                                                       |

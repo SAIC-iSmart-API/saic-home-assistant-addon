@@ -96,6 +96,12 @@
 
 ### Fixed
 
+* Add-on: mount the add-on configuration folder as `/addon_config`, so that the
+  gateway, which does not run as root, can read `charging-stations.json`. Set
+  `CHARGING_STATIONS_JSON` to `/addon_config/charging-stations.json` to use it.
+  Existing `/config` paths keep working as before
+  (SAIC-iSmart-API/saic-home-assistant-addon#161).
+
 * Stop polling at the charging interval when the charge data stops arriving.
   If the vehicle status answers but the charge management call fails for three
   polls in a row, the gateway now assumes charging has ended. Before, it kept
